@@ -107,7 +107,7 @@ Steps:
 ### Clone the repository
 
 ```bash
-git clone https://github.com/challa-nithin/watchwise-ai-movie-recommender.git
+git clone https://github.com/NithinChalla126/watchwise-ai-movie-recommender.git
 ```
 
 ### Move into the project
