@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-dotenv
+httpx
+pandas
+scikit-learn
+streamlit
+pydantic
+motor
+pymongo
+passlib[bcrypt]
+python-jose[cryptography]
+jinja2
+python-multipart
+aiofiles

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WatchWise — Discover Great Movies</title>
+  <meta name="description" content="WatchWise — AI-powered movie recommendations. Discover trending, popular, and similar movies.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="navbar">
+  <a href="/" class="navbar-brand"><span class="logo-icon">🎬</span>WatchWise</a>
+  <ul class="navbar-links">
+    <li><a href="/" class="active">🏠 Home</a></li>
+    <li><a href="/history-page">📋 History</a></li>
+    <li id="nav-guest" style="display:flex;gap:0.4rem">
+      <a href="/login"    style="padding:0.45rem 0.9rem;border-radius:8px;font-size:0.85rem;text-decoration:none;color:var(--text-secondary);border:1px solid var(--border)">Login</a>
+      <a href="/register" class="nav-btn-primary" style="padding:0.45rem 0.9rem;border-radius:8px;font-size:0.85rem;text-decoration:none">Register</a>
+    </li>
+    <li id="nav-loggedin" style="display:none;align-items:center;gap:0.75rem">
+      <span style="font-size:0.85rem;color:var(--text-muted)">👤 <span id="nav-username"></span></span>
+      <button id="nav-logout" style="padding:0.4rem 0.9rem;border-radius:8px;font-size:0.82rem;cursor:pointer;font-family:inherit;background:rgba(239,68,68,.12);color:var(--danger);border:1px solid rgba(239,68,68,.2)">Logout</button>
+    </li>
+  </ul>
+</nav>
+<!-- ════════════════════════════════════════════════════════════════ -->
+
+<main class="page-wrapper">
+  <div class="container">
+
+    <!-- ── Hero Search ──────────────────────────────────────────── -->
+    <div style="text-align:center;padding:2.5rem 0 1rem">
+      <h1 style="font-size:2.4rem;font-weight:800;letter-spacing:-1px;margin-bottom:0.5rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+        Discover Great Movies
+      </h1>
+      <p style="color:var(--text-muted);font-size:1rem">Search, explore and track what you watch</p>
+    </div>
+
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" type="text" id="search-input"
+             placeholder="Search for a movie… e.g. Inception, Avatar, Batman"
+             autocomplete="off" spellcheck="false">
+      <div class="search-dropdown" id="search-dropdown"></div>
+    </div>
+
+    <!-- ── Search Results (hidden until search) ──────────────────── -->
+    <div id="search-section" class="hidden" style="display:none">
+      <div class="section-title">🔎 Search Results</div>
+      <div class="movie-grid" id="search-results"></div>
+    </div>
+
+    <!-- ── Home Feed ──────────────────────────────────────────────── -->
+    <div id="home-section">
+      <div class="category-tabs" role="tablist">
+        <button class="tab-btn active" data-category="trending"   role="tab">🔥 Trending</button>
+        <button class="tab-btn"        data-category="popular"    role="tab">⭐ Popular</button>
+        <button class="tab-btn"        data-category="top_rated"  role="tab">🏆 Top Rated</button>
+        <button class="tab-btn"        data-category="now_playing" role="tab">🎞 Now Playing</button>
+        <button class="tab-btn"        data-category="upcoming"   role="tab">🗓 Upcoming</button>
+      </div>
+
+      <div class="movie-grid" id="home-grid"></div>
+    </div>
+
+    <!-- ── Movie Detail Panel ─────────────────────────────────────── -->
+    <div class="divider" id="detail-divider" style="display:none"></div>
+    <section class="detail-panel" id="detail-panel" aria-live="polite"></section>
+
+  </div>
+</main>
+
+<!-- Toast -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/static/js/auth.js"></script>
+<script src="/static/js/app.js"></script>
+<script>
+  // Show detail divider when panel opens
+  const panel   = document.getElementById('detail-panel');
+  const divider = document.getElementById('detail-divider');
+  const obs = new MutationObserver(() => {
+    divider.style.display = panel.classList.contains('visible') ? 'block' : 'none';
+  });
+  obs.observe(panel, { attributes: true, attributeFilter: ['class'] });
+
+  // If URL has ?open=ID, auto-open that movie
+  const params = new URLSearchParams(location.search);
+  const autoOpen = params.get('open');
+  if (autoOpen) {
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => openMovie(parseInt(autoOpen), '', ''), 600);
+    });
+  }
+</script>
+</body>
+</html>

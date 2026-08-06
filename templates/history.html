@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My History — WatchWise</title>
+  <meta name="description" content="Your personal WatchWise viewing history — all the movies you've explored.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/history.css">
+</head>
+<body>
+
+<!-- ══════════════════════════ NAVBAR ══════════════════════════ -->
+<nav class="navbar">
+  <a href="/" class="navbar-brand"><span class="logo-icon">🎬</span>WatchWise</a>
+  <ul class="navbar-links">
+    <li><a href="/">🏠 Home</a></li>
+    <li><a href="/history-page" class="active">📋 History</a></li>
+    <li id="nav-guest" style="display:flex;gap:0.4rem">
+      <a href="/login"    style="padding:0.45rem 0.9rem;border-radius:8px;font-size:0.85rem;text-decoration:none;color:var(--text-secondary);border:1px solid var(--border)">Login</a>
+      <a href="/register" class="nav-btn-primary" style="padding:0.45rem 0.9rem;border-radius:8px;font-size:0.85rem;text-decoration:none">Register</a>
+    </li>
+    <li id="nav-loggedin" style="display:none;align-items:center;gap:0.75rem">
+      <span style="font-size:0.85rem;color:var(--text-muted)">👤 <span id="nav-username"></span></span>
+      <button id="nav-logout" style="padding:0.4rem 0.9rem;border-radius:8px;font-size:0.82rem;cursor:pointer;font-family:inherit;background:rgba(239,68,68,.12);color:var(--danger);border:1px solid rgba(239,68,68,.2)">Logout</button>
+    </li>
+  </ul>
+</nav>
+<!-- ════════════════════════════════════════════════════════════ -->
+
+<main class="page-wrapper">
+  <div class="container">
+
+    <!-- ── Page Header ───────────────────────────────────────────── -->
+    <div class="history-header">
+      <h1>
+        📋 My Watch History
+        <span class="history-count-badge" id="history-count">0</span>
+      </h1>
+      <div class="history-header-actions">
+        <button class="btn btn-ghost" id="btn-clear-all">🗑 Clear All</button>
+        <a href="/" class="btn btn-primary">🎬 Explore More</a>
+      </div>
+    </div>
+
+    <!-- ── Stats Row ─────────────────────────────────────────────── -->
+    <div class="history-stats">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">Movies Explored</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-today">—</div>
+        <div class="stat-label">Watched Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-streak">—</div>
+        <div class="stat-label">Day Streak</div>
+      </div>
+    </div>
+
+    <!-- ── Search/Filter Toolbar ─────────────────────────────────── -->
+    <div class="history-toolbar">
+      <div class="history-search-wrapper">
+        <span class="history-search-icon">🔍</span>
+        <input class="history-search" type="text" id="history-search"
+               placeholder="Filter by movie title…" autocomplete="off">
+      </div>
+    </div>
+
+    <!-- ── History Grid (grouped by date) ───────────────────────── -->
+    <div class="history-grid" id="history-grid">
+      <!-- Populated by history.js -->
+    </div>
+
+  </div>
+</main>
+
+<!-- Toast -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/static/js/history.js"></script>
+<script>
+  // Compute today's count and streak after history loads
+  document.addEventListener('DOMContentLoaded', () => {
+    // Observe when history is loaded
+    const observer = new MutationObserver(() => {
+      if (typeof allEntries !== 'undefined') {
+        const today  = new Date().toDateString();
+        const todayCount = allEntries.filter(e => new Date(e.opened_at).toDateString() === today).length;
+        const statToday = document.getElementById('stat-today');
+        if (statToday) statToday.textContent = todayCount;
+
+        // Simple streak: count consecutive days with entries
+        const days = [...new Set(allEntries.map(e => new Date(e.opened_at).toDateString()))];
+        let streak = 0;
+        const now = new Date();
+        for (let i = 0; i < 365; i++) {
+          const d = new Date(now);
+          d.setDate(d.getDate() - i);
+          if (days.includes(d.toDateString())) streak++;
+          else if (i > 0) break;
+        }
+        const statStreak = document.getElementById('stat-streak');
+        if (statStreak) statStreak.textContent = streak + (streak === 1 ? ' day' : ' days');
+      }
+    });
+    observer.observe(document.getElementById('history-grid'), { childList: true, subtree: false });
+  });
+</script>
+</body>
+</html>

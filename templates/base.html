@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}WatchWise{% endblock %}</title>
+  <meta name="description" content="{% block description %}WatchWise — Discover and track your favourite movies with AI-powered recommendations.{% endblock %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/static/css/main.css">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="navbar">
+  <a href="/" class="navbar-brand">
+    <span class="logo-icon">🎬</span>
+    WatchWise
+  </a>
+
+  <ul class="navbar-links" id="navbar-links">
+    <li><a href="/" id="nav-home" {% if active_page == 'home' %}class="active"{% endif %}>🏠 Home</a></li>
+    <li><a href="/history-page" id="nav-history" {% if active_page == 'history' %}class="active"{% endif %}>📋 History</a></li>
+
+    <!-- Guest buttons (shown when not logged in) -->
+    <li id="nav-guest" style="display:flex;gap:0.4rem">
+      <a href="/login"    class="btn-ghost" style="padding:0.45rem 0.9rem;border-radius:8px;font-size:0.85rem;text-decoration:none;color:var(--text-secondary);border:1px solid var(--border)">Login</a>
+      <a href="/register" class="nav-btn-primary" style="padding:0.45rem 0.9rem;border-radius:8px;font-size:0.85rem;text-decoration:none">Register</a>
+    </li>
+
+    <!-- Logged-in state -->
+    <li id="nav-loggedin" style="display:none;align-items:center;gap:0.75rem">
+      <span style="font-size:0.85rem;color:var(--text-muted)">👤 <span id="nav-username"></span></span>
+      <button id="nav-logout" class="btn-danger" style="padding:0.4rem 0.9rem;border-radius:8px;font-size:0.82rem;cursor:pointer;font-family:inherit">Logout</button>
+    </li>
+  </ul>
+</nav>
+<!-- ═══════════════════════════════════════════════════════════════ -->
+
+<!-- Main content injected by child templates -->
+<main class="page-wrapper">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- Toast container (global) -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Auth JS always loads (handles navbar state) -->
+<script src="/static/js/auth.js"></script>
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

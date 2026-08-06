@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — WatchWise</title>
+  <meta name="description" content="Sign in to WatchWise to access your personalised movie recommendations and history.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+
+<!-- Particle background -->
+<div class="auth-particles" id="particles"></div>
+
+<div class="auth-page">
+  <div class="auth-card">
+
+    <!-- Brand -->
+    <div class="auth-brand">
+      <span class="brand-icon">🎬</span>
+      <h1>WatchWise</h1>
+      <p>Welcome back — sign in to continue</p>
+    </div>
+
+    <!-- Alert -->
+    <div class="auth-alert" id="login-alert" role="alert"></div>
+
+    <!-- Form -->
+    <form class="auth-form" id="login-form" novalidate>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email Address</label>
+        <div class="form-input-wrapper">
+          <input class="form-input" type="email" id="login-email" name="email"
+                 placeholder="you@example.com" autocomplete="email" required>
+          <span class="input-icon">📧</span>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <div class="form-input-wrapper">
+          <input class="form-input" type="password" id="login-password" name="password"
+                 placeholder="Enter your password" autocomplete="current-password" required>
+          <span class="input-icon">🔒</span>
+          <button type="button" class="pw-toggle" data-target="login-password" aria-label="Toggle password">👁</button>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button class="auth-submit" type="submit" id="login-submit">
+        <span class="spinner"></span>
+        Sign In
+      </button>
+
+    </form>
+
+    <!-- Footer -->
+    <p class="auth-footer">
+      Don't have an account? <a href="/register">Create one free</a>
+    </p>
+
+  </div>
+</div>
+
+<script src="/static/js/auth.js"></script>
+<script>
+  // Redirect if already logged in
+  if (localStorage.getItem('ww_token')) window.location.href = '/';
+
+  // Generate floating particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 20; i++) {
+    const s = document.createElement('span');
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${2+Math.random()*4}px;
+      height:${2+Math.random()*4}px;
+      animation-duration:${8+Math.random()*12}s;
+      animation-delay:${Math.random()*10}s;
+      opacity:${0.1+Math.random()*0.3};
+    `;
+    container.appendChild(s);
+  }
+</script>
+</body>
+</html>
