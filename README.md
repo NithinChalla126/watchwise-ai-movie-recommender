@@ -28,7 +28,7 @@ The application is built using FastAPI for the backend, MongoDB Atlas for databa
 
 Browse trending, popular, top-rated, now-playing, and upcoming movies. Search for movies and discover new content through a clean and responsive interface.
 
-![Home Page](screenshots/home-page.png)
+![Home Page](screenshot/home-page.png)
 
 ---
 
@@ -36,7 +36,7 @@ Browse trending, popular, top-rated, now-playing, and upcoming movies. Search fo
 
 Secure user authentication using JWT-based login.
 
-![Login Page](screenshots/login-page.png)
+![Login Page](screenshot/login-page.png)
 
 ---
 
@@ -44,7 +44,7 @@ Secure user authentication using JWT-based login.
 
 Create a new account to access personalized features such as watch history.
 
-![Registration Page](screenshots/register-page.png)
+![Registration Page](screenshot/register-page.png)
 
 ---
 
@@ -52,7 +52,7 @@ Create a new account to access personalized features such as watch history.
 
 Search for movies and view detailed information, including genres, overview, release year, and ratings.
 
-![Searched Movie](screenshots/searched-movie.png)
+![Searched Movie](screenshot/searched-movie.png)
 
 ---
 
@@ -60,7 +60,7 @@ Search for movies and view detailed information, including genres, overview, rel
 
 Get content-based movie recommendations for the selected movie using **TF-IDF Vectorization** and **Cosine Similarity**.
 
-![Recommendations](screenshots/recommendations.png)
+![Recommendations](screenshot/recommendations.png)
 
 ---
 
@@ -68,7 +68,7 @@ Get content-based movie recommendations for the selected movie using **TF-IDF Ve
 
 Track previously explored movies and revisit them anytime through the personalized watch history.
 
-![User History](screenshots/user-history.png)
+![User History](screenshot/user-history.png)
 
 
 ## Tech Stack
