@@ -10,17 +10,66 @@ The application is built using FastAPI for the backend, MongoDB Atlas for databa
 
 ## Features
 
-* User Registration and Login (JWT Authentication)
-* JWT Based User Authentication
-* Search Movies
-* Content-Based Movie Recommendations
-* Movie Details Page
-* Watch History
-* Responsive User Interface
-* REST APIs using FastAPI
-* MongoDB Database Integration
+- User Registration and Login
+- JWT-based Authentication
+- Search Movies
+- Content-Based Movie Recommendations
+- Movie Details
+- Watch History
+- Responsive User Interface
+- REST APIs using FastAPI
+- MongoDB Atlas Integration
 
 ---
+
+## 📸 Application Screenshots
+
+### 🏠 Home Page
+
+Browse trending, popular, top-rated, now-playing, and upcoming movies. Search for movies and discover new content through a clean and responsive interface.
+
+![Home Page](screenshots/home-page.png)
+
+---
+
+### 🔐 User Login
+
+Secure user authentication using JWT-based login.
+
+![Login Page](screenshots/login-page.png)
+
+---
+
+### 📝 User Registration
+
+Create a new account to access personalized features such as watch history.
+
+![Registration Page](screenshots/register-page.png)
+
+---
+
+### 🔍 Movie Search & Details
+
+Search for movies and view detailed information, including genres, overview, release year, and ratings.
+
+![Searched Movie](screenshots/searched-movie.png)
+
+---
+
+### 🤖 AI Movie Recommendations
+
+Get content-based movie recommendations for the selected movie using **TF-IDF Vectorization** and **Cosine Similarity**.
+
+![Recommendations](screenshots/recommendations.png)
+
+---
+
+### 📜 Watch History
+
+Track previously explored movies and revisit them anytime through the personalized watch history.
+
+![User History](screenshots/user-history.png)
+
 
 ## Tech Stack
 
@@ -29,11 +78,12 @@ The application is built using FastAPI for the backend, MongoDB Atlas for databa
 * Python
 * FastAPI
 
-### Machine Learning
+### Machine Learning & NLP
 
-* Scikit-learn
-* TF-IDF Vectorization
-* Cosine Similarity
+- Scikit-learn
+- Content-Based Filtering
+- TF-IDF Vectorization
+- Cosine Similarity
 
 ### Database
 
@@ -98,7 +148,7 @@ Steps:
 2. Metadata feature extraction and combination
 3. TF-IDF Vectorization
 4. Cosine Similarity calculation
-5. Top similar movie recommendations
+5. Generate Top-N similar movie recommendations
 
 ---
 
@@ -171,4 +221,4 @@ http://127.0.0.1:8000
 
 ## Author
 
-**Nithin**
+**Nithin Challa**
